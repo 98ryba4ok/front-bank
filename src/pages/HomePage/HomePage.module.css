@@ -1,0 +1,275 @@
+.page {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.hero {
+  position: relative;
+  width: 100%;
+  height: 600px;
+  background-size: cover;
+  background-position: center top;
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, transparent 20%, var(--bg) 100%),
+    linear-gradient(to right, rgba(7,7,15,0.9) 0%, rgba(7,7,15,0.5) 40%, transparent 70%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 48px 60px;
+}
+
+.heroTitle {
+  font-size: 2.6rem;
+  font-weight: 800;
+  margin: 0 0 10px;
+  letter-spacing: -1px;
+  max-width: 560px;
+  line-height: 1.1;
+}
+
+.heroOverview {
+  font-size: 0.95rem;
+  color: rgba(255,255,255,0.65);
+  max-width: 480px;
+  margin: 0 0 24px;
+  line-height: 1.65;
+}
+
+.heroActions {
+  display: flex;
+  gap: 12px;
+}
+
+.btnPrimary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 12px 22px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.15s;
+}
+
+.btnPrimary:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+.btnSecondary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: var(--radius-sm);
+  padding: 12px 22px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.15s;
+}
+
+.btnSecondary:hover {
+  background: rgba(255,255,255,0.18);
+  transform: translateY(-1px);
+}
+
+.content {
+  padding: 40px 60px;
+}
+
+.searchForm {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 48px;
+  max-width: 560px;
+}
+
+.searchInput {
+  flex: 1;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  padding: 13px 18px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.searchInput:focus {
+  border-color: var(--accent);
+  background: var(--surface-hover);
+}
+
+.searchInput::placeholder {
+  color: var(--text-3);
+}
+
+.searchBtn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  padding: 0 22px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.searchBtn:hover {
+  opacity: 0.88;
+}
+
+.section {
+  margin-bottom: 52px;
+}
+
+.sectionTitle {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0 0 20px;
+  letter-spacing: -0.4px;
+  color: var(--text);
+}
+
+.emptyState {
+  padding: 32px 24px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-xl);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.emptyTitle {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.emptyText {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-3);
+  max-width: 420px;
+  line-height: 1.55;
+}
+
+.emptyState .btnPrimary {
+  margin-top: 8px;
+}
+
+.scrollRow {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 160px;
+  gap: 16px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.1) transparent;
+}
+
+.scrollItem {
+  width: 160px;
+}
+
+@media (max-width: 1024px) {
+  .content {
+    padding: 32px 32px;
+  }
+
+  .heroOverlay {
+    padding: 36px 32px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    height: 420px;
+  }
+
+  .heroOverlay {
+    padding: 24px 16px;
+  }
+
+  .heroTitle {
+    font-size: 1.6rem;
+    max-width: 100%;
+  }
+
+  .heroOverview {
+    display: none;
+  }
+
+  .heroActions {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .btnPrimary,
+  .btnSecondary {
+    padding: 10px 16px;
+    font-size: 0.85rem;
+  }
+
+  .content {
+    padding: 24px 16px;
+  }
+
+  .searchForm {
+    max-width: 100%;
+    margin-bottom: 32px;
+  }
+
+  .scrollRow {
+    grid-auto-columns: 130px;
+  }
+
+  .scrollItem {
+    width: 130px;
+  }
+
+  .sectionTitle {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .heroTitle {
+    font-size: 1.3rem;
+  }
+
+  .scrollRow {
+    grid-auto-columns: 120px;
+  }
+
+  .scrollItem {
+    width: 120px;
+  }
+
+  .content {
+    padding: 20px 12px;
+  }
+}

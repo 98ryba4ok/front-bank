@@ -1,0 +1,36 @@
+.stars {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.star {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-3);
+  padding: 2px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  transition: color 0.1s, transform 0.1s;
+}
+
+.star.active {
+  color: #fbbf24;
+}
+
+.star:hover:not(:disabled) {
+  transform: scale(1.2);
+}
+
+.star:disabled {
+  cursor: default;
+}
+
+.value {
+  margin-left: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #fbbf24;
+}
