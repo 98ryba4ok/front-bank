@@ -28,6 +28,11 @@
   cursor: default;
 }
 
+.loading {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
 .value {
   margin-left: 8px;
   font-size: 0.88rem;

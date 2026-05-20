@@ -77,6 +77,11 @@
   border-color: rgba(248, 113, 113, 0.5);
 }
 
+.heart.pending {
+  opacity: 0.45;
+  cursor: wait;
+}
+
 .rating {
   position: absolute;
   bottom: 8px;

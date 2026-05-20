@@ -7,23 +7,24 @@ interface Props {
   max?: number
   onChange?: (score: number) => void
   readOnly?: boolean
+  isLoading?: boolean
 }
 
-const StarRating = ({ value = 0, max = 10, onChange, readOnly = false }: Props) => {
+const StarRating = ({ value = 0, max = 10, onChange, readOnly = false, isLoading = false }: Props) => {
   const [hovered, setHovered] = useState<number | null>(null)
   const display = hovered ?? value
 
   return (
-    <div className={styles.stars} role="group" aria-label="Рейтинг">
+    <div className={`${styles.stars} ${isLoading ? styles.loading : ''}`} role="group" aria-label="Рейтинг">
       {Array.from({ length: max }, (_, i) => i + 1).map((star) => (
         <button
           key={star}
           type="button"
           className={`${styles.star} ${display >= star ? styles.active : ''}`}
-          onMouseEnter={() => !readOnly && setHovered(star)}
-          onMouseLeave={() => !readOnly && setHovered(null)}
-          onClick={() => !readOnly && onChange?.(star)}
-          disabled={readOnly}
+          onMouseEnter={() => !readOnly && !isLoading && setHovered(star)}
+          onMouseLeave={() => !readOnly && !isLoading && setHovered(null)}
+          onClick={() => !readOnly && !isLoading && onChange?.(star)}
+          disabled={readOnly || isLoading}
           aria-label={`${star} звезда`}
         >
           {display >= star

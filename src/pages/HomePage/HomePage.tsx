@@ -5,6 +5,7 @@ import { useAddToWatchlistMutation } from '../../features/watchlist/watchlistApi
 import { useAppSelector } from '../../app/hooks'
 import { useMetrics } from '../../hooks/useMetrics'
 import MovieCard from '../../components/MovieCard/MovieCard'
+import MovieCardSkeleton from '../../components/MovieCardSkeleton/MovieCardSkeleton'
 import { PlayIcon, HeartIcon, SearchIcon } from '../../components/Icons/Icons'
 import styles from './HomePage.module.css'
 
@@ -14,14 +15,14 @@ const HomePage = () => {
   const navigate = useNavigate()
   const { track } = useMetrics()
   const isAuthenticated = useAppSelector((s) => s.auth.isAuthenticated)
-  const { data: trending = [] } = useGetTrendingQuery()
-  const { data: recommendations = [] } = useGetRecommendationsQuery(undefined, {
+  const { data: trending, isLoading: trendingLoading } = useGetTrendingQuery()
+  const { data: recommendations, isLoading: recLoading } = useGetRecommendationsQuery(undefined, {
     skip: !isAuthenticated,
   })
   const [addToWatchlist] = useAddToWatchlistMutation()
   const [search, setSearch] = useState('')
 
-  const hero = trending[0]
+  const hero = trending?.[0]
 
   useEffect(() => {
     if (hero) track('movie_open', { movie_id: hero.id })
@@ -41,7 +42,8 @@ const HomePage = () => {
 
   return (
     <div className={styles.page}>
-      {hero && (
+      {trendingLoading && <div className={styles.heroSkeleton} />}
+      {!trendingLoading && hero && (
         <div
           className={styles.hero}
           style={{ backgroundImage: `url(${POSTER_BASE}${hero.backdrop_path ?? hero.poster_path})` }}
@@ -80,11 +82,18 @@ const HomePage = () => {
         <section className={styles.section}>
           <h2 className={styles.sectionTitle}>Сейчас популярно</h2>
           <div className={styles.scrollRow}>
-            {trending.map((m) => (
-              <div key={m.id} className={styles.scrollItem}>
-                <MovieCard movie={m} />
-              </div>
-            ))}
+            {trendingLoading
+              ? Array.from({ length: 8 }, (_, i) => (
+                  <div key={i} className={styles.scrollItem}>
+                    <MovieCardSkeleton />
+                  </div>
+                ))
+              : (trending ?? []).map((m) => (
+                  <div key={m.id} className={styles.scrollItem}>
+                    <MovieCard movie={m} />
+                  </div>
+                ))
+            }
           </div>
         </section>
 
@@ -96,14 +105,22 @@ const HomePage = () => {
               <p className={styles.emptyText}>Мы подберём фильмы на основе ваших предпочтений</p>
               <button className={styles.btnPrimary} onClick={() => navigate('/login')}>Войти</button>
             </div>
-          ) : recommendations.length === 0 ? (
+          ) : recLoading ? (
+            <div className={styles.scrollRow}>
+              {Array.from({ length: 6 }, (_, i) => (
+                <div key={i} className={styles.scrollItem}>
+                  <MovieCardSkeleton />
+                </div>
+              ))}
+            </div>
+          ) : (recommendations ?? []).length === 0 ? (
             <div className={styles.emptyState}>
               <p className={styles.emptyTitle}>Рекомендации формируются</p>
               <p className={styles.emptyText}>Посмотрите несколько фильмов — мы запомним что вам нравится и подберём подходящее</p>
             </div>
           ) : (
             <div className={styles.scrollRow}>
-              {recommendations.map((m, i) => (
+              {(recommendations ?? []).map((m, i) => (
                 <div key={m.id} className={styles.scrollItem}>
                   <MovieCard
                     movie={m}

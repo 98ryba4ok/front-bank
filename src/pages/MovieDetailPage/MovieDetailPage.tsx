@@ -8,6 +8,7 @@ import { usePageTimer } from '../../hooks/usePageTimer'
 import TrailerPlayer from '../../components/TrailerPlayer/TrailerPlayer'
 import StarRating from '../../components/StarRating/StarRating'
 import CommentList from '../../components/CommentList/CommentList'
+import MovieDetailSkeleton from '../../components/MovieDetailSkeleton/MovieDetailSkeleton'
 import { StarFillIcon, HeartIcon, HeartFillIcon } from '../../components/Icons/Icons'
 import { useToast } from '../../components/Toast/ToastProvider'
 import styles from './MovieDetailPage.module.css'
@@ -23,9 +24,10 @@ const MovieDetailPage = () => {
   usePageTimer(movieId)
 
   const { data: movie, isLoading } = useGetMovieQuery(movieId)
-  const [rateMovie] = useRateMovieMutation()
-  const [addToWatchlist] = useAddToWatchlistMutation()
-  const [removeFromWatchlist] = useRemoveFromWatchlistMutation()
+  const [rateMovie, { isLoading: rating }] = useRateMovieMutation()
+  const [addToWatchlist, { isLoading: addingWL }] = useAddToWatchlistMutation()
+  const [removeFromWatchlist, { isLoading: removingWL }] = useRemoveFromWatchlistMutation()
+  const watchlistPending = addingWL || removingWL
   const isAuthenticated = useAppSelector((s) => s.auth.isAuthenticated)
   const { data: watchlist } = useGetWatchlistQuery(undefined, { skip: !isAuthenticated })
 
@@ -57,7 +59,7 @@ const MovieDetailPage = () => {
     }
   }
 
-  if (isLoading) return <div className={styles.loading}>Загрузка...</div>
+  if (isLoading) return <MovieDetailSkeleton />
   if (!movie) return <div className={styles.loading}>Фильм не найден</div>
 
   const posterSrc = movie.poster_path ? `${POSTER_BASE}${movie.poster_path}` : '/poster-placeholder.png'
@@ -104,14 +106,15 @@ const MovieDetailPage = () => {
             {isAuthenticated && (
               <div className={styles.ratingBlock}>
                 <p className={styles.ratingLabel}>Ваша оценка</p>
-                <StarRating value={movie.user_rating} onChange={handleRate} />
+                <StarRating value={movie.user_rating} onChange={handleRate} isLoading={rating} />
               </div>
             )}
 
             <div className={styles.actions}>
               <button
-                className={`${styles.watchlistBtn} ${isInWatchlist ? styles.watchlistBtnActive : ''}`}
+                className={`${styles.watchlistBtn} ${isInWatchlist ? styles.watchlistBtnActive : ''} ${watchlistPending ? styles.watchlistBtnPending : ''}`}
                 onClick={handleWatchlist}
+                disabled={watchlistPending}
               >
                 {isInWatchlist ? <HeartFillIcon size={16} /> : <HeartIcon size={16} />}
                 {isInWatchlist ? 'В избранном' : 'В избранное'}

@@ -56,30 +56,39 @@ const CatalogPage = () => {
 
       <Filters value={filters} onChange={setFilters} />
 
-      {isLoading || isFetching ? (
-        <p className={styles.loading}>Загрузка...</p>
-      ) : (
-        <>
-          <div className={styles.results}>
-            <p className={styles.count}>
-              Найдено: <strong>{data?.count ?? 0}</strong> фильмов
-            </p>
-          </div>
+      {!isLoading && (
+        <div className={styles.results}>
+          <p className={styles.count}>
+            Найдено: <strong>{data?.count ?? 0}</strong> фильмов
+          </p>
+        </div>
+      )}
 
-          <MovieGrid movies={data?.results ?? []} showRating />
+      <MovieGrid
+        movies={isLoading || isFetching ? [] : data?.results ?? []}
+        isLoading={isLoading || isFetching}
+        skeletonCount={20}
+        showRating
+      />
 
-          {totalPages > 1 && (
-            <div className={styles.pagination}>
-              <button disabled={page <= 1} onClick={() => setPage((p) => p - 1)} className={styles.pageBtn}>
-                <ChevronLeftIcon size={15} /> Назад
-              </button>
-              <span className={styles.pageInfo}>{page} / {totalPages}</span>
-              <button disabled={page >= totalPages} onClick={() => setPage((p) => p + 1)} className={styles.pageBtn}>
-                Вперёд <ChevronRightIcon size={15} />
-              </button>
-            </div>
-          )}
-        </>
+      {totalPages > 1 && !isLoading && (
+        <div className={styles.pagination}>
+          <button
+            disabled={page <= 1 || isFetching}
+            onClick={() => setPage((p) => p - 1)}
+            className={styles.pageBtn}
+          >
+            <ChevronLeftIcon size={15} /> Назад
+          </button>
+          <span className={styles.pageInfo}>{page} / {totalPages}</span>
+          <button
+            disabled={page >= totalPages || isFetching}
+            onClick={() => setPage((p) => p + 1)}
+            className={styles.pageBtn}
+          >
+            Вперёд <ChevronRightIcon size={15} />
+          </button>
+        </div>
       )}
     </div>
   )

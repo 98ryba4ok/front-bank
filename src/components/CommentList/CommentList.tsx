@@ -29,7 +29,17 @@ const CommentList = ({ movieId }: Props) => {
   return (
     <div className={styles.root}>
       <h3 className={styles.heading}>Комментарии ({comments.length})</h3>
-      {isLoading && <p className={styles.loading}>Загрузка...</p>}
+      {isLoading && (
+        <ul className={styles.list}>
+          {Array.from({ length: 3 }, (_, i) => (
+            <li key={i} className={styles.skeletonItem}>
+              <div className={styles.skeletonAuthor} />
+              <div className={styles.skeletonLine} />
+              <div className={`${styles.skeletonLine} ${styles.skeletonLineShort}`} />
+            </li>
+          ))}
+        </ul>
+      )}
       <ul className={styles.list}>
         {comments.map((c) => (
           <li key={c.id} className={styles.item}>

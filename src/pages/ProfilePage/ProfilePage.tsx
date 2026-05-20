@@ -18,8 +18,6 @@ const ProfilePage = () => {
 
   const watchlistMovies = watchlist.map((w) => w.movie)
 
-  const isLoading = wlLoading || recLoading || histLoading
-
   return (
     <div className={styles.page}>
       <div className={styles.header}>
@@ -42,28 +40,32 @@ const ProfilePage = () => {
         ))}
       </div>
 
-      {isLoading && <p className={styles.loading}>Загрузка...</p>}
-
-      {!isLoading && tab === 'watchlist' && (
-        watchlistMovies.length > 0
-          ? <MovieGrid movies={watchlistMovies} showRating />
-          : <p className={styles.empty}>Список избранного пуст</p>
+      {tab === 'watchlist' && (
+        wlLoading
+          ? <MovieGrid movies={[]} isLoading skeletonCount={8} showRating />
+          : watchlistMovies.length > 0
+            ? <MovieGrid movies={watchlistMovies} showRating />
+            : <p className={styles.empty}>Список избранного пуст</p>
       )}
 
-      {!isLoading && tab === 'history' && (
-        history.length > 0
-          ? <MovieGrid movies={history} />
-          : <p className={styles.empty}>История просмотров пуста</p>
+      {tab === 'history' && (
+        histLoading
+          ? <MovieGrid movies={[]} isLoading skeletonCount={8} />
+          : history.length > 0
+            ? <MovieGrid movies={history} />
+            : <p className={styles.empty}>История просмотров пуста</p>
       )}
 
-      {!isLoading && tab === 'recommendations' && (
-        recommendations.length > 0
-          ? <MovieGrid
-              movies={recommendations}
-              showRating
-              onRecommendationClick={(i) => track('recommendation_click', { value: i })}
-            />
-          : <p className={styles.empty}>Рекомендации появятся после оценки фильмов</p>
+      {tab === 'recommendations' && (
+        recLoading
+          ? <MovieGrid movies={[]} isLoading skeletonCount={8} showRating />
+          : recommendations.length > 0
+            ? <MovieGrid
+                movies={recommendations}
+                showRating
+                onRecommendationClick={(i) => track('recommendation_click', { value: i })}
+              />
+            : <p className={styles.empty}>Рекомендации появятся после оценки фильмов</p>
       )}
     </div>
   )

@@ -167,6 +167,11 @@
   color: #f87171;
 }
 
+.watchlistBtnPending {
+  opacity: 0.5;
+  cursor: wait;
+}
+
 .section {
   margin-bottom: 40px;
 }

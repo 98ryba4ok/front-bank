@@ -20,8 +20,9 @@ const MovieCard = ({ movie, showRating = false, onRecommendationClick }: Props) 
   const { track } = useMetrics()
   const isAuthenticated = useAppSelector((s) => s.auth.isAuthenticated)
   const { data: watchlist } = useGetWatchlistQuery(undefined, { skip: !isAuthenticated })
-  const [addToWatchlist] = useAddToWatchlistMutation()
-  const [removeFromWatchlist] = useRemoveFromWatchlistMutation()
+  const [addToWatchlist, { isLoading: addingWL }] = useAddToWatchlistMutation()
+  const [removeFromWatchlist, { isLoading: removingWL }] = useRemoveFromWatchlistMutation()
+  const watchlistPending = addingWL || removingWL
 
   const watchlistItem = watchlist?.find((w) => w.movie.id === movie.id)
   const isInWatchlist = !!watchlistItem
@@ -64,8 +65,9 @@ const MovieCard = ({ movie, showRating = false, onRecommendationClick }: Props) 
 
         <div className={styles.overlay}>
           <button
-            className={`${styles.heart} ${isInWatchlist ? styles.active : ''}`}
+            className={`${styles.heart} ${isInWatchlist ? styles.active : ''} ${watchlistPending ? styles.pending : ''}`}
             onClick={handleWatchlistToggle}
+            disabled={watchlistPending}
             aria-label={isInWatchlist ? 'Убрать из избранного' : 'Добавить в избранное'}
           >
             {isInWatchlist
